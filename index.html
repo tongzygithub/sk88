@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK88</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+            <div class="animated-card">
+                <div class="card-content">
+                    <div class="logo-container">
+                    <div class="game-logo">
+                        <img src="images/logo.png" alt="Game Logo">
+                    </div>
+                        <div class="logo-text">SK88 Entertainment</div>
+                        <div class="logo-subtext">ងាយស្រូល សុវត្ថិភាព ឯកជនភាព</div>
+                    </div>
+                    
+                    <p class="card-description">
+                        ចុចលើប៊ូតុងខាងក្រោមដើម្បីបើកអាខោនផ្ទាល់ខ្លួន នឹងចូលរួមជាមួយសប្បាយរីករាយជាមួយនឹងព្រឹត្តិការណ៍ថ្មីៗជានិច្ច!
+                    </p>
+                    
+                    <div class="social-buttons">
+                        <a href="https://t.me/imc88cs3" target="_blank" class="social-btn telegram" title="Join Telegram Group">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        
+                        <a href="https://m.me/982256861628063" target="_blank" class="social-btn messenger" title="Join Messenger Group">
+                            <i class="fab fa-facebook-messenger"></i>
+                        </a>
+                        
+                        <a href="https://youtube.com" target="_blank" class="social-btn youtube" title="Subscribe YouTube Channel">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="live-games">
+        <h2><i class="fas fa-broadcast-tower"></i> Games</h2>
+
+        <div class="carousel-wrapper">
+            <div class="games-carousel" id="carousel">
+
+                <div class="game-stream">
+                    <img src="images/ham.png" alt="Game 1">
+                </div>
+
+                <div class="game-stream">
+                    <img src="images/kk88.png" alt="Game 2">
+                </div>
+
+                <div class="game-stream">
+                    <img src="images/yuki8_kh.png" alt="Game 3">
+                </div>
+
+                <div class="game-stream">
+                    <img src="images/m-horse88.png" alt="Game 4">
+                </div>
+
+                <div class="game-stream">
+                    <img src="images/cock-blade1.png" alt="Game 5">
+                </div>
+
+                <div class="game-stream">
+                    <img src="images/ball.png" alt="Game 6">
+                </div>
+
+                <div class="game-stream">
+                    <img src="images/naga.png" alt="Game 7">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+        <footer>
+            <p>&copy; 2023 SK88 Gaming Academy. All rights reserved. | Game On! <i class="fas fa-gamepad"></i></p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedCard = document.querySelector('.animated-card');
+            
+            setTimeout(() => {
+                animatedCard.style.transform = 'translateX(0)';
+                animatedCard.style.opacity = '1';
+            }, 300);
+            
+            document.querySelectorAll('.social-btn').forEach(button => {
+                button.addEventListener('mouseenter', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+                
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+            
+            document.querySelectorAll('.action-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.classList.add('clicked');
+                    setTimeout(() => {
+                        this.classList.remove('clicked');
+                    }, 300);
+                    
+                    const btnText = this.querySelector('span').textContent;
+                    alert(`Launching: ${btnText}`);
+                });
+            });
+        });
+        
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+            
+            @keyframes float {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+    const carousel = document.getElementById('carousel');
+    const cards = carousel.children;
+    const visible = 3;
+    let index = 0;
+
+    setInterval(() => {
+        index++;
+        carousel.style.transform = `translateX(-${index * (100 / visible)}%)`;
+
+        if (index === cards.length - visible + 1) {
+            setTimeout(() => {
+                carousel.style.transition = 'none';
+                carousel.style.transform = 'translateX(0)';
+                index = 0;
+                requestAnimationFrame(() => {
+                    carousel.style.transition = 'transform 0.5s ease';
+                });
+            }, 500);
+        }
+    }, 3000);
+    </script>
+</body>
+</html>
